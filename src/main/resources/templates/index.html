@@ -1,374 +1,291 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> HorseTour</title>
-    <link rel="icon" href="logoApp.png" type="image/x-icon">
-    <link rel="shortcut icon" href="logoApp.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="HorseTour">
+    <meta name="author" content="Mark Otto, Jacob Thornton, y colaboradores de Bootstrap">
+    <meta name="generator" content="Hugo 0.145.0">
+    <title>Ejemplo de álbum · Bootstrap v5.3</title>
 
+    <!-- Bootstrap 5.3 desde CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-pQdf5IhiM5J3n3gDcMaPUt1pW6E1kuA9yaoBbR+XFt7ZXAvZxGm+gFZh0JUR8QVn"
+            crossorigin="anonymous"></script>
+
+    <!-- Íconos e íconos de pestaña -->
+    <link rel="apple-touch-icon" sizes="180x180" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon-16x16.png">
+    <link rel="manifest" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/manifest.json">
+    <link rel="mask-icon" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/safari-pinned-tab.svg" color="#712cf9">
+    <link rel="icon" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon.ico">
+    <meta name="theme-color" content="#712cf9">
+
+    <!-- Estilos personalizados -->
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        .bd-placeholder-img {
+            font-size: 1.125rem;
+            text-anchor: middle;
+            user-select: none;
         }
 
-        body {
-            font-family: 'Roboto', sans-serif;
-            background-color: #E3D4A6;
-            color: #333;
-            line-height: 1.6;
-            padding: 1rem;
+        @media (min-width: 768px) {
+            .bd-placeholder-img-lg {
+                font-size: 3.5rem;
+            }
         }
 
-        header {
-            background-color: #FFFAF0;
-            padding: 1rem 2rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
+        .b-example-divider {
+            width: 100%;
+            height: 3rem;
+            background-color: rgba(0, 0, 0, .1);
+            border: solid rgba(0, 0, 0, .15);
+            border-width: 1px 0;
+            box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1),
+            inset 0 .125em .5em rgba(0, 0, 0, .15);
         }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .b-example-vr {
+            flex-shrink: 0;
+            width: 1.5rem;
+            height: 100vh;
         }
 
-        .logo {
-            color: #4B3F2F;
-            font-size: 1.8rem;
-            font-weight: bold;
+        .bi {
+            vertical-align: -.125em;
+            fill: currentColor;
         }
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        nav ul li a {
-            color: #4B3F2F;
-            text-decoration: none; /* Sin subrayado */
-            font-weight: bold;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        nav ul li a:hover {
-            background-color: #DECBA4;
-            color: #333;
-        }
-
-        .hero {
-            background-color: #FFF5E1;
-            padding: 2rem;
-            text-align: center;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .carousel {
-            display: flex;
+        .nav-scroller {
             position: relative;
-            max-width: 1200px;
-            margin: 0 auto;
-            overflow: hidden;
-            border: 2px solid #CCC;
-            border-radius: 10px;
+            z-index: 2;
+            height: 2.75rem;
+            overflow-y: hidden;
         }
 
-        .carousel-track {
+        .nav-scroller .nav {
             display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
-
-        .carousel-item {
-            min-width: calc(100% / 3);
-            padding: 10px;
-            border-radius: 8px;
-            transition: transform 0.3s;
-        }
-
-        .carousel-item:hover {
-            transform: scale(1.05); /* Efecto de escala en hover */
-        }
-
-        .carousel-item img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .carousel-item a {
-            text-decoration: none; /* Sin subrayado en enlaces */
-            color: inherit;
-        }
-
-        .carousel-control {
-            position: absolute;
-            top: 50%;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            transform: translateY(-50%);
-        }
-
-        .carousel-control button {
-            background-color: rgba(0, 0, 0, 0.5);
-            border: none;
-            color: white;
-            padding: 10px;
-            cursor: pointer;
-            border-radius: 50%;
-            transition: background-color 0.3s;
-        }
-
-        .carousel-control button:hover {
-            background-color: rgba(0, 0, 0, 0.7);
-        }
-
-        .tour-info, .horse-info {
-            background-color: rgba(255, 255, 255, 0.9);
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 10px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            transition: background-color 0.3s;
-        }
-
-        .tour-info:hover, .horse-info:hover {
-            background-color: #FFF5E1;
-        }
-
-        .tour-info h3, .horse-info h3 {
-            margin: 0;
-            font-size: 1.2rem;
-        }
-
-        .tour-info span, .horse-info span {
-            color: #4B3F2F;
-            font-weight: bold;
-        }
-
-        .carousel-indicators {
-            display: flex;
-            justify-content: center;
-            margin-top: 10px;
-        }
-
-        .carousel-indicators button {
-            border: none;
-            background-color: #ccc;
-            border-radius: 50%;
-            width: 10px;
-            height: 10px;
-            margin: 0 5px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-        .carousel-indicators button.active {
-            background-color: #333;
-        }
-
-        .horse-carousel {
-            margin-top: 3rem;
-        }
-
-        .tit_caballo {
+            flex-wrap: nowrap;
+            padding-bottom: 1rem;
+            margin-top: -1px;
+            overflow-x: auto;
             text-align: center;
-            font-size: 2rem;
-            color: #4B3F2F;
-            margin: 1.5rem 0;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .btn-bd-primary {
+            --bd-violet-bg: #712cf9;
+            --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+
+            --bs-btn-font-weight: 600;
+            --bs-btn-color: var(--bs-white);
+            --bs-btn-bg: var(--bd-violet-bg);
+            --bs-btn-border-color: var(--bd-violet-bg);
+            --bs-btn-hover-color: var(--bs-white);
+            --bs-btn-hover-bg: #6528e0;
+            --bs-btn-hover-border-color: #6528e0;
+            --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+            --bs-btn-active-color: var(--bs-btn-hover-color);
+            --bs-btn-active-bg: #5a23c8;
+            --bs-btn-active-border-color: #5a23c8;
+        }
+
+        .bd-mode-toggle {
+            z-index: 1500;
+        }
+
+        .bd-mode-toggle .bi {
+            width: 1em;
+            height: 1em;
+        }
+
+        .bd-mode-toggle .dropdown-menu .active .bi {
+            display: block !important;
         }
     </style>
-</head>
+
+
+    <link type="text/css" rel="stylesheet" charset="UTF-8" href="./Ejemplo de álbum · Bootstrap v5.3_files/m=el_main_css"></head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">HorseTour</div>
-            <ul>
-                <li><a href="/inicio_sesion">Iniciar Sesión</a></li>
-                <li><a href="/carrito">Carrito</a></li>
-                <li><a href="/reservar">Reservar</a></li>
-                <li><a href="#">Contactar</a></li>
-            </ul>
-        </nav>
-    </header>
+<svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+    <symbol id="check2" viewBox="0 0 16 16">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path>
+    </symbol>
+    <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path>
+    </symbol>
+    <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path>
+        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path>
+    </symbol>
+    <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path>
+    </symbol>
+</svg>
 
-    <!-- Contenido de la página -->
-</body>
-</html>
 
-    <main>
-        <!-- Primer carrusel de rutas -->
-        <section class="hero">
-            <div class="carousel">
-                <div class="carousel-track">
-                    <div class="carousel-item">
-                        <a href="/salto_angel">
-                            <img src="salto del angel.png" alt="Ruta 1">
-                            <div class="tour-info">
-                                <h3>Cabalgata al Salto del Ángel</h3>
-                                <span>Desde $239.000</span>
+<div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+    <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Cambiar tema (claro)">
+        <svg class="bi my-1 theme-icon-active" aria-hidden="true"><use href="#sun-fill"></use></svg>
+        <span class="visually-hidden" id="bd-theme-text"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Cambiar tema</font></font></span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+        <li>
+            <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="light" aria-pressed="true">
+                <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#sun-fill"></use></svg><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                Luz
+            </font></font><svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg>
+            </button>
+        </li>
+        <li>
+            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+                <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#moon-stars-fill"></use></svg><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                Oscuro
+            </font></font><svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg>
+            </button>
+        </li>
+        <li>
+            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto" aria-pressed="false">
+                <svg class="bi me-2 opacity-50" aria-hidden="true"><use href="#circle-half"></use></svg><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                Auto
+            </font></font><svg class="bi ms-auto d-none" aria-hidden="true"><use href="#check2"></use></svg>
+            </button>
+        </li>
+    </ul>
+
+</div>
+
+
+<header data-bs-theme="dark">
+    <div class="collapse text-bg-dark" id="navbarHeader">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8 col-md-7 py-4">
+                    <h4><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Acerca de</font></font></h4>
+                    <p class="text-body-secondary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Añade información sobre el álbum, el autor o cualquier otro contexto. Usa pocas frases para que la gente pueda encontrar información útil. Luego, incluye enlaces a redes sociales o información de contacto.</font></font></p>
+                </div>
+                <div class="col-sm-4 offset-md-1 py-4">
+                    <h4><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Contacto</font></font></h4>
+                    <ul class="list-unstyled">
+                        <li><a href="https://getbootstrap.com/docs/5.3/examples/album/#" class="text-white"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Seguir en X</font></font></a></li>
+                        <li><a href="https://getbootstrap.com/docs/5.3/examples/album/#" class="text-white"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Me gusta en Facebook</font></font></a></li>
+                        <li><a href="https://getbootstrap.com/docs/5.3/examples/album/#" class="text-white"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Envíame un correo electrónico</font></font></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a href="https://getbootstrap.com/docs/5.3/examples/album/#" class="navbar-brand d-flex align-items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true" class="me-2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                <strong><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Álbum</font></font></strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Cambiar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Sección principal de presentación -->
+    <section class="py-5 text-center container">
+        <div class="row py-lg-5">
+            <div class="col-lg-6 col-md-8 mx-auto">
+                <h1 class="fw-light">Rutas a Caballo</h1>
+                <p class="lead text-body-secondary">
+                    Explora nuestras rutas a caballo, descubre paisajes impresionantes y vive una experiencia única en la naturaleza.
+                </p>
+                <p>
+                    <a href="https://www.horsetour.com/rutas" class="btn btn-primary my-2">Ver Rutas Disponibles</a>
+                    <a href="https://www.horsetour.com/reserva" class="btn btn-secondary my-2">Reserva Ahora</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de tarjetas de rutas -->
+    <div class="album py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+                <!-- Ejemplo de una ruta a caballo -->
+                <div class="col">
+                    <div class="card shadow-sm">
+                        <img src="salto angel.png" alt="Ruta al Salto del Ángel" class="card-img-top" />
+                        <div class="card-body">
+                            <h5 class="card-title">Salto del Ángel</h5>
+                            <p class="card-text">Recorre el majestuoso Salto del Ángel en una cabalgata guiada a través de hermosos paisajes naturales.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a href="https://www.horsetour.com/ruta/salto-del-angel" class="btn btn-sm btn-outline-secondary">Ver Ruta</a>
+                                    <a href="https://www.horsetour.com/reserva?ruta=salto-del-angel" class="btn btn-sm btn-outline-secondary">Reservar</a>
+                                </div>
+                                <small class="text-body-secondary">2 horas</small>
                             </div>
-                        </a>
-                    </div>
-                    <div class="carousel-item">
-                        <a href="/tour_delamor">
-                            <img src="tour del amor.png" alt="Ruta 2">
-                            <div class="tour-info">
-                                <h3>Tour del Amor</h3>
-                                <span>Desde $140.000</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="carousel-item">
-                        <a href="/La_herrera">
-                            <img src="la herrera.png" alt="Ruta 2">
-                            <div class="tour-info">
-                                <h3>Cabalgata por Vereda La Herrera</h3>
-                                <span>Desde $140.000</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="carousel-item">
-                        <a href="/ruta3">
-                            <img src="chorros blancos.png" alt="Ruta 3">
-                            <div class="tour-info">
-                                <h3>Cabalgata a Chorros Blancos</h3>
-                                <span>Desde $499.000</span>
-                            </div>
-                        </a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Botones de navegación -->
-                <div class="carousel-control">
-                    <button class="prev-btn">←</button>
-                    <button class="next-btn">→</button>
-                </div>
-            </div>
-
-            <!-- Indicadores de carrusel -->
-            <div class="carousel-indicators">
-                <button class="indicator active" data-slide="0"></button>
-                <button class="indicator" data-slide="1"></button>
-                <button class="indicator" data-slide="2"></button>
-            </div>
-        </section>
-
-        <h1 class="tit_caballo">SELECCIONA TU CABALLO</h1>
-
-        <!-- Segundo carrusel de caballos -->
-        <section class="horse-carousel">
-            <div class="carousel">
-                <div class="carousel-track">
-                    <div class="carousel-item">
-                        <a href="/pura_sangre">
-                            <img src="pura_sangre.png" alt="Caballo 1">
-                            <div class="horse-info">
-                                <h3>Caballo: Espíritu</h3>
-                                <span>Raza: Pura Sangre</span><br>
-                                <span>Precio: $350.000</span><br>
-                                <span>Edad: 5 años</span>
+                <!-- Otra ruta a caballo -->
+                <div class="col">
+                    <div class="card shadow-sm">
+                        <img src="ruta-a-caballo-2.jpg" alt="Ruta en el Bosque de la Luna" class="card-img-top" />
+                        <div class="card-body">
+                            <h5 class="card-title">Bosque de la Luna</h5>
+                            <p class="card-text">Una cabalgata nocturna por el misterioso Bosque de la Luna, perfecta para los aventureros.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a href="https://www.horsetour.com/ruta/bosque-de-la-luna" class="btn btn-sm btn-outline-secondary">Ver Ruta</a>
+                                    <a href="https://www.horsetour.com/reserva?ruta=bosque-de-la-luna" class="btn btn-sm btn-outline-secondary">Reservar</a>
+                                </div>
+                                <small class="text-body-secondary">3 horas</small>
                             </div>
-                        </a>
-                    </div>
-                    <div class="carousel-item">
-                        <a href="/caballo2">
-                            <img src="andaluz.png" alt="Caballo 2">
-                            <div class="horse-info">
-                                <h3>Caballo: Tormenta</h3>
-                                <span>Raza: Andaluz</span><br>
-                                <span>Precio: $450.000</span><br>
-                                <span>Edad: 4 años</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="carousel-item">
-                        <a href="/caballo3">
-                            <img src="apaloosa.png" alt="Caballo 3">
-                            <div class="horse-info">
-                                <h3>Caballo: Relámpago</h3>
-                                <span>Raza: Appaloosa</span><br>
-                                <span>Precio: $500.000</span><br>
-                                <span>Edad: 6 años</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="carousel-item">
-                        <a href="/caballo4">
-                            <img src="pura_raza_ingles.png" alt="Caballo 4">
-                            <div class="horse-info">
-                                <h3>Caballo: Brisa</h3>
-                                <span>Raza: Pura Raza Inglés</span><br>
-                                <span>Precio: $400.000</span><br>
-                                <span>Edad: 6 años</span>
-                            </div>
-                        </a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Botones de navegación -->
-                <div class="carousel-control">
-                    <button class="prev-btn">←</button>
-                    <button class="next-btn">→</button>
+                <!-- Otra ruta a caballo -->
+                <div class="col">
+                    <div class="card shadow-sm">
+                        <img src="ruta-a-caballo-3.jpg" alt="Ruta por la Costa Caribe" class="card-img-top" />
+                        <div class="card-body">
+                            <h5 class="card-title">Costa Caribe</h5>
+                            <p class="card-text">Una ruta a caballo a lo largo de las hermosas playas del Caribe colombiano. Relájate y disfruta del paisaje.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a href="https://www.horsetour.com/ruta/costa-caribe" class="btn btn-sm btn-outline-secondary">Ver Ruta</a>
+                                    <a href="https://www.horsetour.com/reserva?ruta=costa-caribe" class="btn btn-sm btn-outline-secondary">Reservar</a>
+                                </div>
+                                <small class="text-body-secondary">4 horas</small>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Puedes seguir añadiendo más tarjetas para cada ruta disponible -->
             </div>
+        </div>
+    </div>
+</main>
 
-            <!-- Indicadores de carrusel -->
-            <div class="carousel-indicators">
-                <button class="indicator active" data-slide="0"></button>
-                <button class="indicator" data-slide="1"></button>
-                <button class="indicator" data-slide="2"></button>
-            </div>
-        </section>
-    </main>
 
-    <script>
-        const carousels = document.querySelectorAll('.carousel');
-        carousels.forEach(initCarousel);
+<footer class="text-body-secondary py-5">
+    <div class="container">
+        <p class="float-end mb-1">
+            <a href="#" class="text-decoration-none" style="vertical-align: inherit;">Volver arriba</a>
 
-        function initCarousel(carousel) {
-            const track = carousel.querySelector('.carousel-track');
-            const items = carousel.querySelectorAll('.carousel-item');
-            const prevBtn = carousel.querySelector('.prev-btn');
-            const nextBtn = carousel.querySelector('.next-btn');
-            const indicators = carousel.querySelectorAll('.indicator');
-            let currentIndex = 0;
+    </div>
+</footer>
 
-            function updateCarousel() {
-                const itemWidth = items[0].getBoundingClientRect().width;
-                track.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
-                indicators.forEach((indicator, i) => {
-                    indicator.classList.toggle('active', i === currentIndex);
-                });
-            }
+<script defer src="./Ejemplo de álbum · Bootstrap v5.3_files/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"></script>
 
-            nextBtn.addEventListener('click', () => {
-                currentIndex = (currentIndex + 1) % items.length;
-                updateCarousel();
-            });
 
-            prevBtn.addEventListener('click', () => {
-                currentIndex = (currentIndex - 1 + items.length) % items.length;
-                updateCarousel();
-            });
 
-            indicators.forEach((indicator, index) => {
-                indicator.addEventListener('click', () => {
-                    currentIndex = index;
-                    updateCarousel();
-                });
-            });
-        }
-    </script>
-</body>
-</html>
+</body></html>
