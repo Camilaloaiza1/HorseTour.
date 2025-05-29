@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reserva de Ruta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<!-- Barra de navegación -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <div class="container">
+        <a href="/" class="navbar-brand d-flex align-items-center">
+            <img src="1SA.jpg" alt="Logo HorseTour" width="35" height="35" class="me-2 rounded-circle shadow-sm">
+            <strong>HorseTour</strong>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader"
+                aria-controls="navbarHeader" aria-expanded="false" aria-label="Alternar navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarHeader">
+            <ul class="navbar-nav align-items-center">
+                <li class="nav-item">
+                    <a class="btn btn-outline-warning mx-2 px-4 rounded-pill fw-semibold" href="/index">Inicio</a>
+                </li>
+                <li class="nav-item dropdown mx-2">
+                    <button class="btn btn-outline-warning dropdown-toggle rounded-pill px-4 fw-semibold" id="dropdownGaleria" data-bs-toggle="dropdown" aria-expanded="false">
+                        Galería
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="dropdownGaleria">
+                        <li><a class="dropdown-item" href="/Salto del angel">Salto del Ángel</a></li>
+                        <li><a class="dropdown-item" href="/ChorroBlanco">Chorro blanco</a></li>
+                        <li><a class="dropdown-item" href="/MiradorJhon">Mirador donde Jhon</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-outline-warning mx-2 px-4 rounded-pill fw-semibold" href="/Login">Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Contenido principal -->
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h2 class="text-center mb-5 fw-bold text-dark">Reserva tu Ruta</h2>
+
+            <!-- Tarjeta de información de la ruta -->
+            <div class="card shadow border-0 mb-5">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <img th:src="@{${ruta.imagen}}" class="img-fluid h-100 rounded-start object-fit-cover" alt="Imagen de la ruta">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-2 fw-semibold text-dark" th:text="${ruta.nombre}">Nombre de la Ruta</h4>
+                            <p class="card-text text-muted" th:text="${ruta.descripcion}">Descripción de la Ruta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario de reserva -->
+            <div class="card shadow border-0">
+                <div class="card-body p-5">
+                    <form method="post" action="/procesar-reserva">
+                        <input type="hidden" name="rutaId" th:value="${ruta.id}" />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-dark">Nombre completo</label>
+                            <input type="text" class="form-control form-control-lg" name="nombre" placeholder="Tu nombre" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-dark">Correo electrónico</label>
+                            <input type="email" class="form-control form-control-lg" name="correo" placeholder="nombre@ejemplo.com" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-dark">Fecha de la reserva</label>
+                            <input type="date" class="form-control form-control-lg" name="fecha" required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-outline-warning btn-lg fw-semibold rounded-pill">Confirmar reserva</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Scripts de Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Script para mostrar popup si reserva=ok -->
+<script>
+    window.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("reserva") === "ok") {
+            alert("¡Reserva exitosa!");
+        }
+    });
+</script>
+
+</body>
+</html>

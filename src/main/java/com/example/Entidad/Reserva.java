@@ -1,23 +1,27 @@
-package com.example.Entidades;
+package com.example.Entidad;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
-@Table(name = "caballos")
-public class CaballoEntidad {
+public class Reserva {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nombre;
-    private int edad;
+
+    private String correo;
+
+    private LocalDate fecha;
 
     @ManyToOne
     @JoinColumn(name = "ruta_id")
-    private RutaEntidad ruta;
+    private Ruta ruta;
 
-    // Getters y Setters
+    // Getters y setters
+
     public Long getId() {
         return id;
     }
@@ -34,19 +38,27 @@ public class CaballoEntidad {
         this.nombre = nombre;
     }
 
-    public int getEdad() {
-        return edad;
+    public String getCorreo() {
+        return correo;
     }
 
-    public void setEdad(int edad) {
-        this.edad = edad;
+    public void setCorreo(String correo) {
+        this.correo = correo;
     }
 
-    public RutaEntidad getRuta() {
+    public LocalDate getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(LocalDate fecha) {
+        this.fecha = fecha;
+    }
+
+    public Ruta getRuta() {
         return ruta;
     }
 
-    public void setRuta(RutaEntidad ruta) {
+    public void setRuta(Ruta ruta) {
         this.ruta = ruta;
     }
 }
