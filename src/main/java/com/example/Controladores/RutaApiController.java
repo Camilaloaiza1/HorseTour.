@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/rutas")
@@ -27,17 +28,20 @@ public class RutaApiController {
     }
 
     @PutMapping("/{id}")
-    public Ruta actualizarRuta(@PathVariable Long id, @RequestBody Ruta rutaActualizada) {
-        return rutaRepository.findById(id).map(ruta -> {
-            ruta.setNombre(rutaActualizada.getNombre());
-            ruta.setDescripcion(rutaActualizada.getDescripcion());
-            ruta.setImagen(rutaActualizada.getImagen());
-            ruta.setDuracion(rutaActualizada.getDuracion());
-            ruta.setDificultad(rutaActualizada.getDificultad());
-            ruta.setPrecio(rutaActualizada.getPrecio());
-            return rutaRepository.save(ruta);
-        }).orElseThrow(() -> new RuntimeException("Ruta no encontrada con id " + id));
+    public ResponseEntity<Ruta> actualizarRuta(@PathVariable Long id, @RequestBody Ruta rutaActualizada) {
+        return rutaRepository.findById(id)
+                .map(ruta -> {
+                    ruta.setNombre(rutaActualizada.getNombre());
+                    ruta.setDescripcion(rutaActualizada.getDescripcion());
+                    ruta.setImagen(rutaActualizada.getImagen());
+                    ruta.setDuracion(rutaActualizada.getDuracion());
+                    ruta.setDificultad(rutaActualizada.getDificultad());
+                    ruta.setPrecio(rutaActualizada.getPrecio());
+                    return ResponseEntity.ok(rutaRepository.save(ruta));
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
+
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarRuta(@PathVariable Long id) {
@@ -48,5 +52,10 @@ public class RutaApiController {
         rutaRepository.deleteById(id);
         return ResponseEntity.ok().build();
     }
-
+    @GetMapping("/{id}")
+    public ResponseEntity<Ruta> obtenerRutaPorId(@PathVariable Long id) {
+        Optional<Ruta> ruta = rutaRepository.findById(id);
+        return ruta.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
 }

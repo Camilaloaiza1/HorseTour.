@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -66,7 +67,29 @@
                 <th>Acciones</th>
             </tr>
             </thead>
-            <tbody id="tablaRutas">
+            <tbody>
+            <tr th:each="ruta : ${rutas}">
+                <td>
+                    <img th:src="@{${ruta.imagen}}" alt="Imagen principal" class="img-thumbnail" width="100">
+                </td>
+                <td th:text="${ruta.nombre}"></td>
+                <td th:text="${ruta.descripcion}"></td>
+                <td th:text="${ruta.duracion}"></td>
+                <td th:text="${ruta.dificultad}"></td>
+                <td th:text="${ruta.precio}"></td>
+                <td>
+                    <button class="btn btn-warning btn-sm mb-1" th:onclick="'abrirEditar(' + ${ruta.id} + ')'">✏️ Editar</button>
+                    <button class="btn btn-danger btn-sm mb-1" th:onclick="'eliminarRuta(' + ${ruta.id} + ')'">Eliminar</button>
+                    <!-- Bloque de subida de imágenes y galería -->
+                    <form th:action="@{'/imagenes/subir/' + ${ruta.id}}" method="post" enctype="multipart/form-data" style="margin-top:8px;">
+                        <input type="file" name="imagenes" multiple required class="form-control form-control-sm mb-1">
+                        <div class="d-flex">
+                            <button type="submit" class="btn btn-sm btn-success me-1">Subir imágenes</button>
+                            <a th:href="@{'/imagenes/galeria/' + ${ruta.id}}" >Ver galería</a>
+                        </div>
+                    </form>
+                </td>
+            </tr>
             </tbody>
         </table>
     </div>
@@ -126,30 +149,8 @@
     let idEditar = null;
 
     async function cargarRutas() {
-        const response = await fetch(URL_API);
-        const rutas = await response.json();
-        const tbody = document.getElementById('tablaRutas');
-        tbody.innerHTML = '';
-        rutas.forEach(ruta => {
-            tbody.innerHTML += `
-                <tr>
-                    <td><img src="${ruta.imagen}" alt="${ruta.nombre}" class="img-thumbnail" width="100"></td>
-                    <td>${ruta.nombre}</td>
-                    <td>${ruta.descripcion}</td>
-                    <td>${ruta.duracion}</td>
-                    <td>${ruta.dificultad}</td>
-                    <td>$${ruta.precio}</td>
-                    <td>
-                        <button class="btn btn-warning btn-sm" onclick="abrirEditar(${ruta.id})">✏️ Editar</button>
-                       <a th:href="@{'/admin/rutas/eliminar/' + ${ruta.id}}" class="btn btn-danger"
-   onclick="return confirm('¿Estás seguro que deseas eliminar esta ruta?');">
-   Eliminar
-</a>
-
-                    </td>
-                </tr>
-            `;
-        });
+        // Si usas Thymeleaf para renderizar la tabla, no necesitas este método.
+        // Si quieres recargar la tabla por AJAX, implementa aquí la lógica.
     }
 
     function abrirEditar(id) {
@@ -164,6 +165,7 @@
                 document.getElementById('imagen').value = data.imagen;
 
                 modoEditar = true;
+                idEditar = id;
 
                 const modal = new bootstrap.Modal(document.getElementById('modalAgregarRuta'));
                 modal.show();
@@ -172,14 +174,15 @@
 
     async function eliminarRuta(id) {
         if (confirm("¿Estás seguro de eliminar esta ruta?")) {
-            const response = await fetch(`${URL_API}/${id}`, {
-                method: 'DELETE'
+            const response = await fetch(`/admin/eliminar/${id}`, {
+                method: 'GET'
             });
             if (response.ok) {
                 alert('Ruta eliminada correctamente');
-                cargarRutas();
+                location.reload();
             } else {
-                alert('Error al eliminar la ruta');
+                const error = await response.text();
+                alert('Error al eliminar la ruta: ' + error);
             }
         }
     }
@@ -216,15 +219,14 @@
             document.getElementById('formRuta').reset();
             const modal = bootstrap.Modal.getInstance(document.getElementById('modalAgregarRuta'));
             modal.hide();
-            cargarRutas();
-            modoEditar = false;
-            idEditar = null;
+            location.reload();
         } else {
             alert('Error al guardar la ruta');
         }
     });
 
-    cargarRutas();
+    // Si usas Thymeleaf puro, no llames cargarRutas();
+    // cargarRutas();
 </script>
 
 <!-- Scripts MDB y Bootstrap -->

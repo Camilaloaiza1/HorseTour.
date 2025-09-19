@@ -4,6 +4,8 @@ import com.example.Entidad.Reserva;
 import com.example.Entidad.Ruta;
 import com.example.Repositorio.ReservaRepository;
 import com.example.Repositorio.RutaRepository;
+import com.example.Servicios.EmailService; // Asegúrate de que esta clase exista en tu proyecto
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,9 +23,10 @@ public class ReservaController {
     @Autowired
     private ReservaRepository reservaRepository;
 
+    @Autowired
+    private EmailService emailService; // Nuevo: inyección del servicio de correo
 
     // Mostrar formulario de reserva de una ruta
-
     @GetMapping("/reserva/{id}")
     public String mostrarFormularioReserva(@PathVariable Long id, Model model) {
         Ruta ruta = rutaRepository.findById(id).orElse(null);
@@ -31,9 +34,7 @@ public class ReservaController {
         return "reserva"; // Retorna la vista del formulario de reserva (reserva.html)
     }
 
-    // ========================================
     // Procesar y guardar una nueva reserva
-    // ========================================
     @PostMapping("/procesar-reserva")
     public String procesarReserva(@RequestParam Long rutaId,
                                   @RequestParam String nombre,
@@ -63,16 +64,36 @@ public class ReservaController {
 
         reservaRepository.save(reserva);
 
+        // Enviar correo de confirmación
+        emailService.enviarConfirmacionReserva(
+                correo,
+                nombre,
+                reserva.getFecha().toString(),
+                ruta.getNombre() // Asumimos que la entidad Ruta tiene getNombre()
+        );
+
         model.addAttribute("reserva", reserva);
-        return "confirmacion-reserva"; // Redirige a página de confirmación de reserva
+        return "redirect:/reserva?rutaId=" + rutaId + "&reserva=ok";
+
     }
 
-    // ========================================
-    // Mostrar historial de reservas
-    // ========================================
     @GetMapping("/Historial")
     public String verHistorialReservas(Model model) {
         model.addAttribute("reservas", reservaRepository.findAll());
         return "Historial"; // Retorna la vista del historial de reservas (Historial.html)
     }
+
+    @GetMapping("/reserva")
+    public String mostrarFormularioReserva(@RequestParam(required = false) Long rutaId,
+                                           @RequestParam(required = false) String reserva,
+                                           Model model) {
+        if (rutaId != null) {
+            Ruta ruta = rutaRepository.findById(rutaId).orElse(null);
+            model.addAttribute("ruta", ruta);
+        }
+
+        model.addAttribute("reservaExitosa", "ok".equals(reserva));
+        return "reserva"; // <-- nombre correcto de tu plantilla .html
+    }
+
 }

@@ -28,11 +28,7 @@ public class VistaController {
         return "index";
     }
 
-    // Página de administración de rutas
-    @GetMapping("/Crud")
-    public String Crud_Admin() {
-        return "Crud";
-    }
+
 
     // Página de inicio de sesión
     @GetMapping("/Login")

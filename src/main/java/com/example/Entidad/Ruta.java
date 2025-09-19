@@ -1,5 +1,6 @@
 package com.example.Entidad;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -31,6 +32,13 @@ public class Ruta {
 
     // Constructores
     public Ruta() {}
+
+    @OneToMany(mappedBy = "ruta", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<ImagenRuta> imagenes;
+
+
+// getter y setter para imagenes
 
     // Getters y setters
     public Long getId() { return id; }
